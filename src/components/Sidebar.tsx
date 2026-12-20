@@ -25,21 +25,24 @@ const Sidebar = () => {
           </div>
         </div>
 
-        <ul className="menu w-full gap-1 p-2">
-          {navLinks.map(({ href, label }) => {
-            const isActive = normalizedPathname === href;
-            return (
-              <li key={href}>
-                <Link
-                  href={href}
-                  className={`py-3 px-4 text-[16px] ${isActive ? 'bg-sidebar-active font-medium' : ''}`}
-                >
-                  {label}
-                </Link>
-              </li>
-            );
-          })}
-        </ul>
+        <nav aria-label="Main navigation" className="w-full">
+          <ul className="menu w-full gap-1 p-2">
+            {navLinks.map(({ href, label }) => {
+              const isActive = normalizedPathname === href;
+              return (
+                <li key={href}>
+                  <Link
+                    href={href}
+                    aria-current={isActive ? 'page' : undefined}
+                    className={`py-3 px-4 text-[16px] ${isActive ? 'bg-sidebar-active font-medium' : ''}`}
+                  >
+                    {label}
+                  </Link>
+                </li>
+              );
+            })}
+          </ul>
+        </nav>
       </div>
 
       <div className="sticky bottom-0 flex justify-center p-4">
@@ -48,6 +51,7 @@ const Sidebar = () => {
             href="https://github.com/shubhamshukla"
             target="_blank"
             rel="noopener noreferrer"
+            aria-label="GitHub"
             className="hover:opacity-100 transition-opacity cursor-pointer"
           >
             <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
@@ -62,6 +66,7 @@ const Sidebar = () => {
             href="https://linkedin.com/in/shubhamshukla"
             target="_blank"
             rel="noopener noreferrer"
+            aria-label="LinkedIn"
             className="hover:opacity-100 transition-opacity cursor-pointer"
           >
             <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="currentColor">

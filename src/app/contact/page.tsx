@@ -1,13 +1,30 @@
 import type { Metadata } from 'next';
 
+const title = 'Contact';
+const description =
+  'Get in touch with Shubham Shukla for software engineering opportunities, collaborations, or project discussions.';
+
 export const metadata: Metadata = {
-  title: 'Contact',
+  title,
+  description,
+  alternates: {
+    canonical: '/contact',
+  },
+  openGraph: {
+    title: `${title} | Shubham Shukla`,
+    description,
+    url: '/contact',
+  },
+  twitter: {
+    title: `${title} | Shubham Shukla`,
+    description,
+  },
 };
 
 export default function ContactPage() {
   return (
     <div>
-      <div className="text-3xl w-full font-bold mb-5">Get in Touch {'</>'}</div>
+      <h1 className="text-3xl w-full font-bold mb-5">Get in Touch {'</>'}</h1>
 
       <div className="py-4">
         <p className="text-lg mb-8">
