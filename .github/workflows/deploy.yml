@@ -1,4 +1,4 @@
-name: Deploy React Vite App to S3
+name: Deploy Next.js App to S3
 
 on:
   push:
@@ -16,12 +16,12 @@ jobs:
       - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: 18
+          node-version: 22
 
       - name: Install dependencies
-        run: npm install
+        run: npm ci
 
-      - name: Build Vite app
+      - name: Build Next.js app
         run: npm run build
 
       - name: Configure AWS credentials
@@ -33,4 +33,4 @@ jobs:
 
       - name: Deploy to S3
         run: |
-          aws s3 sync dist/ s3://${{ secrets.S3_BUCKET_NAME }} --delete
+          aws s3 sync out/ s3://${{ secrets.S3_BUCKET_NAME }} --delete
