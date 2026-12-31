@@ -86,7 +86,7 @@ const personJsonLd = {
 const themeInitScript = `
 (function() {
   try {
-    if (localStorage.getItem('theme') === 'dark') {
+    if (localStorage.getItem('theme') !== 'light') {
       document.documentElement.setAttribute('data-theme', 'dark');
     }
   } catch (e) {}
