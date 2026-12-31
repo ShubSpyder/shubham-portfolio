@@ -33,7 +33,7 @@ const AppShell = ({ children }: { children: React.ReactNode }) => {
           className="drawer-overlay"
           onClick={toggleDrawer}
         ></label>
-        <Sidebar />
+        <Sidebar onNavigate={toggleDrawer} />
       </div>
     </div>
   );

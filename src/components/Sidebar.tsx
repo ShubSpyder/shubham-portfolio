@@ -12,7 +12,7 @@ const navLinks = [
   { href: '/contact', label: 'Contact' },
 ];
 
-const Sidebar = () => {
+const Sidebar = ({ onNavigate }: { onNavigate: () => void }) => {
   const pathname = usePathname();
   const normalizedPathname = pathname === '/' ? '/' : pathname.replace(/\/$/, '');
 
@@ -32,6 +32,7 @@ const Sidebar = () => {
               return (
                 <li key={href}>
                   <Link
+                    onClick={onNavigate}
                     href={href}
                     aria-current={isActive ? 'page' : undefined}
                     className={`py-3 px-4 text-[16px] ${isActive ? 'bg-sidebar-active font-medium' : ''}`}
